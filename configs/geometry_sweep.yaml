@@ -1,0 +1,7 @@
+# Phase 5: geometry bias (circular smoothness + Fourier-biased init).
+base: configs/baseline.yaml
+out_dir: runs/geometry_sweep
+seeds: [0, 1, 2]
+grid:
+  reg.circular_smooth_lambda: [0.0, 1.0e-5, 1.0e-4, 1.0e-3]
+  model.fourier_init: [false, true]

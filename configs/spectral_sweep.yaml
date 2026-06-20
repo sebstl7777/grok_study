@@ -1,0 +1,8 @@
+# Phase 4: spectral norm regularization.
+base: configs/baseline.yaml
+out_dir: runs/spectral_sweep
+seeds: [0, 1, 2]
+grid:
+  reg.spectral_lambda: [0.0, 1.0e-5, 3.0e-5, 1.0e-4, 3.0e-4]
+  reg.spectral_targets: [[hidden], [mlp], [all]]
+  reg.spectral_power_iters: [1]

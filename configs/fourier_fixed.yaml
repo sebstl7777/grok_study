@@ -1,0 +1,10 @@
+# H5 test: bake in fixed Fourier embeddings and check whether grokking delay
+# shrinks or disappears entirely.
+base: configs/baseline.yaml
+model:
+  fourier_init: true
+  fix_fourier_embeddings: true
+  fourier_frequencies: [1, 2, 3, 4, 5]
+  fourier_init_noise: 0.01
+train:
+  run_dir: runs/fourier_fixed

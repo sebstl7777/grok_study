@@ -1,0 +1,11 @@
+# Phase 3: plateau-triggered Langevin burst after memorization.
+# Fires once train_acc >= 0.99 and test_acc <= 0.2, then runs for burst_steps.
+base: configs/baseline.yaml
+out_dir: runs/langevin_sweep
+seeds: [0, 1, 2]
+grid:
+  langevin.enabled: [true]
+  langevin.plateau_trigger: [true]
+  langevin.temperature: [1.0e-6, 3.0e-6, 1.0e-5, 3.0e-5, 1.0e-4]
+  langevin.target: [all, embedding, hidden]
+  langevin.burst_steps: [1000, 5000, 10000]

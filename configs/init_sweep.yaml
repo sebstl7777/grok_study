@@ -1,0 +1,6 @@
+# Phase 2: initialization-scale sweep.
+base: configs/baseline.yaml
+out_dir: runs/init_sweep
+seeds: [0, 1, 2, 3, 4]
+grid:
+  model.init_std: [0.002, 0.005, 0.01, 0.02, 0.05]

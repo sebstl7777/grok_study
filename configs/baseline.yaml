@@ -1,0 +1,41 @@
+# Phase 1: baseline grokking reproduction.
+# One-layer ~226k-param transformer, AdamW, high weight decay, full batch.
+model:
+  p: 113
+  d_model: 128
+  n_heads: 4
+  d_head: 32
+  d_mlp: 512
+  n_layers: 1
+  seq_len: 3
+  use_layernorm: false
+  use_bias: false
+  tie_embeddings: false
+  init_std: 0.02
+  activation: relu
+  init_scheme: gaussian
+
+data:
+  train_frac: 0.3
+  seed: 0
+
+train:
+  optimizer: adamw
+  lr: 1.0e-3
+  weight_decay: 1.0
+  betas: [0.9, 0.98]
+  num_steps: 100000
+  full_batch: true
+  eval_every: 100
+  log_every: 100
+  diag_every: 500
+  checkpoint_every: 5000
+  seed: 0
+  device: auto
+  run_dir: runs/baseline
+
+langevin:
+  enabled: false
+
+reg:
+  spectral_lambda: 0.0

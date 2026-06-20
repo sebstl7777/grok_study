@@ -1,0 +1,26 @@
+# Tiny, fast config for sanity checks (smaller prime, few steps).
+# Not expected to fully grok; just verifies the pipeline runs end to end.
+model:
+  p: 23
+  d_model: 64
+  n_heads: 4
+  d_head: 16
+  d_mlp: 256
+  init_std: 0.02
+  activation: relu
+
+data:
+  train_frac: 0.5
+  seed: 0
+
+train:
+  optimizer: adamw
+  lr: 1.0e-3
+  weight_decay: 1.0
+  num_steps: 400
+  full_batch: true
+  eval_every: 50
+  log_every: 50
+  diag_every: 100
+  checkpoint_every: 200
+  run_dir: runs/smoke
