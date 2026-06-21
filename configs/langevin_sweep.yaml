@@ -1,5 +1,6 @@
 # Phase 3: plateau-triggered Langevin burst after memorization.
-# Fires once train_acc >= 0.99 and test_acc <= 0.2, then runs for burst_steps.
+# With auto init, memorization happens by ~200 steps. Langevin fires once
+# train_acc >= 0.99 and test_acc <= 0.2, then runs for burst_steps.
 base: configs/baseline.yaml
 out_dir: runs/langevin_sweep
 seeds: [0, 1, 2]

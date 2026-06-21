@@ -97,8 +97,7 @@ class GrokkingTransformer(nn.Module):
         self.token_embedding = nn.Embedding(cfg.vocab_size, cfg.d_model)
         self.positional_embedding = nn.Parameter(torch.zeros(cfg.seq_len, cfg.d_model))
 
-        assert cfg.n_layers == 1, "this sandbox is built around a single block"
-        self.block = TransformerBlock(cfg)
+        self.blocks = nn.ModuleList([TransformerBlock(cfg) for _ in range(cfg.n_layers)])
 
         if cfg.use_layernorm:
             self.ln_final = nn.LayerNorm(cfg.d_model)
@@ -117,19 +116,44 @@ class GrokkingTransformer(nn.Module):
     # ------------------------------------------------------------------
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
         x = self.token_embedding(tokens) + self.positional_embedding[None, :, :]
-        x = self.block(x)
+        for block in self.blocks:
+            x = block(x)
         x = self.ln_final(x)
         h = x[:, -1, :]  # final ("=") position only
         return self.unembedding(h)
 
     # ------------------------------------------------------------------
+    # checkpoint compatibility
+    # ------------------------------------------------------------------
+    def _remap_state_dict(self, state_dict: dict) -> dict:
+        """Remap old single-block keys (block.*) → multi-block (blocks.0.*)."""
+        new_sd = {}
+        for k, v in state_dict.items():
+            if k.startswith("block.") and not k.startswith("blocks."):
+                new_sd["blocks.0." + k[len("block."):]] = v
+            else:
+                new_sd[k] = v
+        return new_sd
+
+    def load_state_dict(self, state_dict, strict=True):
+        remapped = self._remap_state_dict(state_dict)
+        return super().load_state_dict(remapped, strict=strict)
+
+    # ------------------------------------------------------------------
     # initialization
     # ------------------------------------------------------------------
+    def _resolve_init_std(self) -> float:
+        """Return the effective init_std; 0.0 means auto-scale to 1/sqrt(d_model)."""
+        if self.cfg.init_std == 0.0:
+            return 1.0 / math.sqrt(self.cfg.d_model)
+        return self.cfg.init_std
+
     def reset_parameters(self):
         cfg = self.cfg
-        emb_std = cfg.embedding_init_std if cfg.embedding_init_std is not None else cfg.init_std
-        unemb_std = cfg.unembedding_init_std if cfg.unembedding_init_std is not None else cfg.init_std
-        hid_std = cfg.hidden_init_std if cfg.hidden_init_std is not None else cfg.init_std
+        base_std = self._resolve_init_std()
+        emb_std = cfg.embedding_init_std if cfg.embedding_init_std is not None else base_std
+        unemb_std = cfg.unembedding_init_std if cfg.unembedding_init_std is not None else base_std
+        hid_std = cfg.hidden_init_std if cfg.hidden_init_std is not None else base_std
 
         # embeddings
         if cfg.fourier_init:
@@ -138,13 +162,14 @@ class GrokkingTransformer(nn.Module):
             self._init_tensor(self.token_embedding.weight, emb_std)
         nn.init.normal_(self.positional_embedding, mean=0.0, std=emb_std)
 
-        # hidden matrices (attention + mlp)
-        for lin in [self.block.attn.W_Q, self.block.attn.W_K,
-                    self.block.attn.W_V, self.block.attn.W_O,
-                    self.block.mlp.W_in, self.block.mlp.W_out]:
-            self._init_tensor(lin.weight, hid_std)
-            if lin.bias is not None:
-                nn.init.zeros_(lin.bias)
+        # hidden matrices (attention + mlp) across all layers
+        for blk in self.blocks:
+            for lin in [blk.attn.W_Q, blk.attn.W_K,
+                        blk.attn.W_V, blk.attn.W_O,
+                        blk.mlp.W_in, blk.mlp.W_out]:
+                self._init_tensor(lin.weight, hid_std)
+                if lin.bias is not None:
+                    nn.init.zeros_(lin.bias)
 
         # unembedding
         if not cfg.tie_embeddings:
@@ -161,7 +186,12 @@ class GrokkingTransformer(nn.Module):
             nn.init.normal_(w, mean=0.0, std=std)
 
     def _fourier_init_embedding(self, noise_std: float):
-        """Seed residue embeddings with cos/sin features then add Gaussian noise."""
+        """Seed residue embeddings with cos/sin features then add Gaussian noise.
+
+        The noise_std (= resolved embedding_init_std) scales the random component
+        added on top of the Fourier features so the overall row-norm is comparable
+        to a standard Gaussian initialisation at the same std.
+        """
         cfg = self.cfg
         p = cfg.p
         d = cfg.d_model
@@ -177,7 +207,7 @@ class GrokkingTransformer(nn.Module):
             emb[:p, col] = torch.cos(angle)
             emb[:p, col + 1] = torch.sin(angle)
             col += 2
-        # remaining dims + the "=" row get small random values
+        # remaining dims + the "=" row get random perturbations
         emb += torch.randn_like(emb) * cfg.fourier_init_noise
         with torch.no_grad():
             self.token_embedding.weight.copy_(emb)
@@ -193,27 +223,45 @@ class GrokkingTransformer(nn.Module):
     # introspection helpers used by regularizers / diagnostics / langevin
     # ------------------------------------------------------------------
     def weight_matrices(self) -> dict[str, torch.Tensor]:
-        """Return named 2D weight matrices for diagnostics and regularization."""
-        return {
-            "embedding": self.token_embedding.weight,
+        """Return named 2D weight matrices for diagnostics and regularization.
+
+        For multi-layer models, matrices from each layer are tagged as
+        W_Q_L0, W_Q_L1, etc.  The untagged names W_Q … W_out refer to
+        layer 0 for backward compatibility with single-layer code.
+        """
+        mats: dict[str, torch.Tensor] = {
+            "embedding":   self.token_embedding.weight,
             "unembedding": self.unembedding.weight,
-            "W_Q": self.block.attn.W_Q.weight,
-            "W_K": self.block.attn.W_K.weight,
-            "W_V": self.block.attn.W_V.weight,
-            "W_O": self.block.attn.W_O.weight,
-            "W_in": self.block.mlp.W_in.weight,
-            "W_out": self.block.mlp.W_out.weight,
         }
+        for li, blk in enumerate(self.blocks):
+            tag = f"_L{li}" if len(self.blocks) > 1 else ""
+            for name, w in [
+                ("W_Q", blk.attn.W_Q.weight),
+                ("W_K", blk.attn.W_K.weight),
+                ("W_V", blk.attn.W_V.weight),
+                ("W_O", blk.attn.W_O.weight),
+                ("W_in",  blk.mlp.W_in.weight),
+                ("W_out", blk.mlp.W_out.weight),
+            ]:
+                mats[f"{name}{tag}"] = w
+                if li == 0:          # untagged alias for layer 0 (compat)
+                    mats[name] = w
+        return mats
 
     # mapping from group names to the matrix names they expand to
     _GROUPS = {
-        "embedding": ["embedding"],
-        "unembedding": ["unembedding"],
-        "attention": ["W_Q", "W_K", "W_V", "W_O"],
-        "mlp": ["W_in", "W_out"],
-        "hidden": ["W_Q", "W_K", "W_V", "W_O", "W_in", "W_out"],
-        "all": ["embedding", "unembedding", "W_Q", "W_K", "W_V",
-                "W_O", "W_in", "W_out"],
+        "embedding":      ["embedding"],
+        "unembedding":    ["unembedding"],
+        "attention":      ["W_Q", "W_K", "W_V", "W_O"],
+        "mlp":            ["W_in", "W_out"],
+        "hidden":         ["W_Q", "W_K", "W_V", "W_O", "W_in", "W_out"],
+        "all":            ["embedding", "unembedding", "W_Q", "W_K", "W_V",
+                           "W_O", "W_in", "W_out"],
+        # Asymmetric Circuit Assembly ablations: isolate W_O rank
+        "attn_no_WO":    ["W_Q", "W_K", "W_V"],          # attention without output proj
+        "hidden_no_WO":  ["W_Q", "W_K", "W_V", "W_in", "W_out"],  # engine only
+        "WO_only":       ["W_O"],                          # output proj only
+        "qkv":           ["W_Q", "W_K", "W_V"],           # alias
     }
 
     def resolve_targets(self, targets) -> list[str]:
@@ -237,45 +285,32 @@ class GrokkingTransformer(nn.Module):
         return {n: wm[n] for n in self.resolve_targets(targets) if n in wm}
 
     def parameters_for(self, target: str) -> list[torch.nn.Parameter]:
-        """Parameters belonging to a Langevin/regularization group."""
-        names = set(self.resolve_targets(target))
+        """Parameters belonging to a Langevin/regularization group.
+
+        For multi-layer models, group names like 'hidden' expand to all
+        layers (W_Q_L0, W_Q_L1, …), not just layer 0.
+        """
+        base_names = set(self.resolve_targets(target))
+        all_mats = self.weight_matrices()
         params: list[torch.nn.Parameter] = []
-        name_to_param = {
-            "embedding": self.token_embedding.weight,
-            "unembedding": self.unembedding.weight,
-            "W_Q": self.block.attn.W_Q.weight,
-            "W_K": self.block.attn.W_K.weight,
-            "W_V": self.block.attn.W_V.weight,
-            "W_O": self.block.attn.W_O.weight,
-            "W_in": self.block.mlp.W_in.weight,
-            "W_out": self.block.mlp.W_out.weight,
-        }
-        for n in names:
-            if n in name_to_param:
-                params.append(name_to_param[n])
+        seen_ids: set[int] = set()
+        for mat_name, tensor in all_mats.items():
+            # Match if the mat_name starts with one of the base_names
+            base = mat_name.split("_L")[0] if "_L" in mat_name else mat_name
+            if base in base_names:
+                pid = id(tensor)
+                if pid not in seen_ids:
+                    params.append(tensor)
+                    seen_ids.add(pid)
         # "all" should also nudge positional embedding
         if target == "all":
             params.append(self.positional_embedding)
         return [p for p in params if p.requires_grad]
 
     def parameters_for_freeze(self, targets) -> list[torch.nn.Parameter]:
-        """Parameters to freeze for manifold-search experiments.
-
-        Unlike ``parameters_for`` this ignores current requires_grad state and
-        includes the positional embedding whenever the token embedding group is
-        selected.
-        """
+        """Parameters to freeze for manifold-search experiments."""
         names = set(self.resolve_targets(targets))
-        name_to_param = {
-            "embedding": self.token_embedding.weight,
-            "unembedding": self.unembedding.weight,
-            "W_Q": self.block.attn.W_Q.weight,
-            "W_K": self.block.attn.W_K.weight,
-            "W_V": self.block.attn.W_V.weight,
-            "W_O": self.block.attn.W_O.weight,
-            "W_in": self.block.mlp.W_in.weight,
-            "W_out": self.block.mlp.W_out.weight,
-        }
+        name_to_param = self.weight_matrices()
         params = [name_to_param[n] for n in names if n in name_to_param]
         if "embedding" in names:
             params.append(self.positional_embedding)

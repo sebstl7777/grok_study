@@ -29,9 +29,14 @@ def spectral_norm_power(W: torch.Tensor, n_iters: int = 1) -> torch.Tensor:
 
 
 def nuclear_norm(W: torch.Tensor) -> torch.Tensor:
+    """Sum of singular values.  SVD is computed on CPU (MPS/some CUDA configs
+    lack linalg.svdvals); the result is moved back to the original device so
+    that the gradient flows correctly through the CPU graph."""
     if W.dim() != 2:
         W = W.reshape(W.shape[0], -1)
-    return torch.linalg.svdvals(W).sum()
+    orig_device = W.device
+    svals = torch.linalg.svdvals(W.float().cpu())
+    return svals.sum().to(orig_device)
 
 
 def orthogonality_penalty(W: torch.Tensor) -> torch.Tensor:
@@ -95,5 +100,12 @@ def regularization_loss(model: GrokkingTransformer, cfg: RegConfig, step: int) -
     if cfg.fourier_sparsity_lambda > 0:
         total = total + cfg.fourier_sparsity_lambda * fourier_sparsity(
             model.token_embedding.weight, model.cfg.p)
+
+    # Independent W_O-specific spectral penalty (dose-response experiment).
+    if getattr(cfg, "spectral_lambda_WO", 0.0) > 0:
+        W_O = model.weight_matrices().get("W_O")
+        if W_O is not None:
+            s = spectral_norm_power(W_O, cfg.spectral_power_iters)
+            total = total + cfg.spectral_lambda_WO * (s ** 2)
 
     return total

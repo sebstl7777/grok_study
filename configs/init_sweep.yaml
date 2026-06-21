@@ -1,6 +1,10 @@
 # Phase 2: initialization-scale sweep.
+# Covers both the slow-memorization regime (small std) and the fast-memorization
+# regime (std near 1/sqrt(d_model) ≈ 0.088), plus above and below.
+# Expected finding: memorization speed and grokking delay are strongly init-dependent.
 base: configs/baseline.yaml
 out_dir: runs/init_sweep
 seeds: [0, 1, 2, 3, 4]
 grid:
-  model.init_std: [0.002, 0.005, 0.01, 0.02, 0.05]
+  # 0.0 = auto (1/sqrt(d_model)). Include explicit values to bracket the transition.
+  model.init_std: [0.002, 0.01, 0.02, 0.05, 0.0, 0.1, 0.2]

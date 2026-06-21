@@ -1,0 +1,926 @@
+[
+  {
+    "run_dir": "runs/phase1/seed_0",
+    "grokking_delay": 8200,
+    "grokking_step": 8400,
+    "initial_sr": {
+      "W_Q": 32.44474173343443,
+      "W_K": 33.17973899777811,
+      "W_V": 31.81365920374056,
+      "W_O": 32.384929591881566,
+      "W_in": 57.43084439413953,
+      "W_out": 58.82302730465868,
+      "embedding": 31.96614362129413,
+      "unembedding": 29.009647359298334
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 6000.0,
+      "W_O": 7000.0,
+      "W_in": 1000.0,
+      "W_out": 2000.0,
+      "embedding": 7000.0,
+      "unembedding": 6000.0
+    },
+    "synchrony_index": 0.6880880325065014,
+    "condition": "baseline",
+    "phase": "Phase 1"
+  },
+  {
+    "run_dir": "runs/phase1/seed_1",
+    "grokking_delay": 6500,
+    "grokking_step": 6700,
+    "initial_sr": {
+      "W_Q": 34.13390709216201,
+      "W_K": 35.32518653753605,
+      "W_V": 32.52724601984168,
+      "W_O": 31.734927101228436,
+      "W_in": 58.356143112812816,
+      "W_out": 58.51365122658925,
+      "embedding": 30.627441547153666,
+      "unembedding": 32.12675103095369
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 6000.0,
+      "W_O": 6000.0,
+      "W_in": 1000.0,
+      "W_out": 2000.0,
+      "embedding": 6000.0,
+      "unembedding": 5000.0
+    },
+    "synchrony_index": 0.6546536707079771,
+    "condition": "baseline",
+    "phase": "Phase 1"
+  },
+  {
+    "run_dir": "runs/phase1/seed_2",
+    "grokking_delay": 7300,
+    "grokking_step": 7500,
+    "initial_sr": {
+      "W_Q": 32.83510061638298,
+      "W_K": 31.36959507675869,
+      "W_V": 31.72172261359315,
+      "W_O": 33.88909831745997,
+      "W_in": 59.691818526585514,
+      "W_out": 58.92758921055405,
+      "embedding": 30.032236638305516,
+      "unembedding": 29.771508425277073
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 6000.0,
+      "W_O": 6000.0,
+      "W_in": 1000.0,
+      "W_out": 2000.0,
+      "embedding": 6000.0,
+      "unembedding": 5000.0
+    },
+    "synchrony_index": 0.6546536707079771,
+    "condition": "baseline",
+    "phase": "Phase 1"
+  },
+  {
+    "run_dir": "runs/phase1/seed_3",
+    "grokking_delay": 3400,
+    "grokking_step": 3600,
+    "initial_sr": {
+      "W_Q": 32.33887073741874,
+      "W_K": 32.973049056687216,
+      "W_V": 33.02436675039226,
+      "W_O": 33.36942678121773,
+      "W_in": 57.36422361176386,
+      "W_out": 60.58954974947814,
+      "embedding": 31.241871642562486,
+      "unembedding": 31.688846569350158
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 3000.0,
+      "W_O": 4000.0,
+      "W_in": 1000.0,
+      "W_out": 1000.0,
+      "embedding": 3000.0,
+      "unembedding": 3000.0
+    },
+    "synchrony_index": 0.5486693560640479,
+    "condition": "baseline",
+    "phase": "Phase 1"
+  },
+  {
+    "run_dir": "runs/phase1/seed_4",
+    "grokking_delay": 6200,
+    "grokking_step": 6400,
+    "initial_sr": {
+      "W_Q": 33.01361971351918,
+      "W_K": 33.803883379041665,
+      "W_V": 34.29961316402819,
+      "W_O": 32.27272054867794,
+      "W_in": 59.09068462318392,
+      "W_out": 57.82380583024683,
+      "embedding": 28.875074715252538,
+      "unembedding": 31.401196709119144
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 5000.0,
+      "W_O": 6000.0,
+      "W_in": 1000.0,
+      "W_out": 1000.0,
+      "embedding": 6000.0,
+      "unembedding": 4000.0
+    },
+    "synchrony_index": 0.7054076835419358,
+    "condition": "baseline",
+    "phase": "Phase 1"
+  },
+  {
+    "run_dir": "runs/phase4/lam1e-05_seed_0",
+    "grokking_delay": 4800,
+    "grokking_step": 5000,
+    "initial_sr": {
+      "W_Q": 32.44474173343443,
+      "W_K": 33.17973899777811,
+      "W_V": 31.81365920374056,
+      "W_O": 32.384929591881566,
+      "W_in": 57.43084439413953,
+      "W_out": 58.82302730465868,
+      "embedding": 31.96614362129413,
+      "unembedding": 29.009647359298334
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 7000.0,
+      "W_O": null,
+      "W_in": 1000.0,
+      "W_out": 4000.0,
+      "embedding": 4000.0,
+      "unembedding": 5000.0
+    },
+    "synchrony_index": 0.6650895017729719,
+    "condition": "spectral_lam1e-05",
+    "phase": "Phase 4"
+  },
+  {
+    "run_dir": "runs/phase4/lam1e-05_seed_1",
+    "grokking_delay": 4300,
+    "grokking_step": 4500,
+    "initial_sr": {
+      "W_Q": 34.13390709216201,
+      "W_K": 35.32518653753605,
+      "W_V": 32.52724601984168,
+      "W_O": 31.734927101228436,
+      "W_in": 58.356143112812816,
+      "W_out": 58.51365122658925,
+      "embedding": 30.627441547153666,
+      "unembedding": 32.12675103095369
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 8000.0,
+      "W_O": null,
+      "W_in": 1000.0,
+      "W_out": 4000.0,
+      "embedding": 3000.0,
+      "unembedding": 4000.0
+    },
+    "synchrony_index": 0.74965556829412,
+    "condition": "spectral_lam1e-05",
+    "phase": "Phase 4"
+  },
+  {
+    "run_dir": "runs/phase4/lam1e-04_seed_0",
+    "grokking_delay": 3700,
+    "grokking_step": 3900,
+    "initial_sr": {
+      "W_Q": 32.44474173343443,
+      "W_K": 33.17973899777811,
+      "W_V": 31.81365920374056,
+      "W_O": 32.384929591881566,
+      "W_in": 57.43084439413953,
+      "W_out": 58.82302730465868,
+      "embedding": 31.96614362129413,
+      "unembedding": 29.009647359298334
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 5000.0,
+      "W_O": 9000.0,
+      "W_in": 4000.0,
+      "W_out": 4000.0,
+      "embedding": 4000.0,
+      "unembedding": 4000.0
+    },
+    "synchrony_index": 0.5863019699779287,
+    "condition": "spectral_lam1e-04",
+    "phase": "Phase 4"
+  },
+  {
+    "run_dir": "runs/phase4/lam1e-04_seed_1",
+    "grokking_delay": 3500,
+    "grokking_step": 3700,
+    "initial_sr": {
+      "W_Q": 34.13390709216201,
+      "W_K": 35.32518653753605,
+      "W_V": 32.52724601984168,
+      "W_O": 31.734927101228436,
+      "W_in": 58.356143112812816,
+      "W_out": 58.51365122658925,
+      "embedding": 30.627441547153666,
+      "unembedding": 32.12675103095369
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 7000.0,
+      "W_O": null,
+      "W_in": 4000.0,
+      "W_out": 3000.0,
+      "embedding": 3000.0,
+      "unembedding": 4000.0
+    },
+    "synchrony_index": 0.5800723506141885,
+    "condition": "spectral_lam1e-04",
+    "phase": "Phase 4"
+  },
+  {
+    "run_dir": "runs/phase4/lam3e-04_seed_0",
+    "grokking_delay": 3700,
+    "grokking_step": 3900,
+    "initial_sr": {
+      "W_Q": 32.44474173343443,
+      "W_K": 33.17973899777811,
+      "W_V": 31.81365920374056,
+      "W_O": 32.384929591881566,
+      "W_in": 57.43084439413953,
+      "W_out": 58.82302730465868,
+      "embedding": 31.96614362129413,
+      "unembedding": 29.009647359298334
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 6000.0,
+      "W_O": null,
+      "W_in": 4000.0,
+      "W_out": 4000.0,
+      "embedding": 4000.0,
+      "unembedding": 4000.0
+    },
+    "synchrony_index": 0.4894725051862804,
+    "condition": "spectral_lam3e-04",
+    "phase": "Phase 4"
+  },
+  {
+    "run_dir": "runs/phase4/lam3e-04_seed_1",
+    "grokking_delay": 3300,
+    "grokking_step": 3500,
+    "initial_sr": {
+      "W_Q": 34.13390709216201,
+      "W_K": 35.32518653753605,
+      "W_V": 32.52724601984168,
+      "W_O": 31.734927101228436,
+      "W_in": 58.356143112812816,
+      "W_out": 58.51365122658925,
+      "embedding": 30.627441547153666,
+      "unembedding": 32.12675103095369
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 7000.0,
+      "W_O": null,
+      "W_in": 4000.0,
+      "W_out": 3000.0,
+      "embedding": 3000.0,
+      "unembedding": 3000.0
+    },
+    "synchrony_index": 0.5995866344669508,
+    "condition": "spectral_lam3e-04",
+    "phase": "Phase 4"
+  },
+  {
+    "run_dir": "runs/phase5/circ_smooth_seed_0",
+    "grokking_delay": 1600,
+    "grokking_step": 1800,
+    "initial_sr": {
+      "W_Q": 32.44474173343443,
+      "W_K": 33.17973899777811,
+      "W_V": 31.81365920374056,
+      "W_O": 32.384929591881566,
+      "W_in": 57.43084439413953,
+      "W_out": 58.82302730465868,
+      "embedding": 31.96614362129413,
+      "unembedding": 29.009647359298334
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 2000.0,
+      "W_O": 2000.0,
+      "W_in": 1000.0,
+      "W_out": 1000.0,
+      "embedding": 1000.0,
+      "unembedding": 2000.0
+    },
+    "synchrony_index": 0.35208939510976517,
+    "condition": "circ_smooth",
+    "phase": "Phase 5"
+  },
+  {
+    "run_dir": "runs/phase5/circ_smooth_seed_1",
+    "grokking_delay": 1500,
+    "grokking_step": 1700,
+    "initial_sr": {
+      "W_Q": 34.13390709216201,
+      "W_K": 35.32518653753605,
+      "W_V": 32.52724601984168,
+      "W_O": 31.734927101228436,
+      "W_in": 58.356143112812816,
+      "W_out": 58.51365122658925,
+      "embedding": 30.627441547153666,
+      "unembedding": 32.12675103095369
+    },
+    "collapse_steps": {
+      "W_Q": 1000.0,
+      "W_K": 1000.0,
+      "W_V": 1000.0,
+      "W_O": 2000.0,
+      "W_in": 1000.0,
+      "W_out": 1000.0,
+      "embedding": 1000.0,
+      "unembedding": 1000.0
+    },
+    "synchrony_index": 0.2939723678960656,
+    "condition": "circ_smooth",
+    "phase": "Phase 5"
+  },
+  {
+    "run_dir": "runs/phase11/A_baseline_seed0",
+    "grokking_delay": 8000,
+    "grokking_step": 8200,
+    "initial_sr": {
+      "W_Q": 32.44474173343443,
+      "W_K": 33.17973899777811,
+      "W_V": 31.81365920374056,
+      "W_O": 32.384929591881566,
+      "W_in": 57.43084439413953,
+      "W_out": 58.82302730465868,
+      "embedding": 31.96614362129413,
+      "unembedding": 29.009647359298334
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 5600.0,
+      "W_O": 6000.0,
+      "W_in": 600.0,
+      "W_out": 1800.0,
+      "embedding": 5600.0,
+      "unembedding": 5200.0
+    },
+    "synchrony_index": 0.7941268413554913,
+    "condition": "A_baseline",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/A_baseline_seed1",
+    "grokking_delay": 7200,
+    "grokking_step": 7400,
+    "initial_sr": {
+      "W_Q": 34.13390709216201,
+      "W_K": 35.32518653753605,
+      "W_V": 32.52724601984168,
+      "W_O": 31.734927101228436,
+      "W_in": 58.356143112812816,
+      "W_out": 58.51365122658925,
+      "embedding": 30.627441547153666,
+      "unembedding": 32.12675103095369
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 6200.0,
+      "W_O": 6600.0,
+      "W_in": 600.0,
+      "W_out": 1600.0,
+      "embedding": 6200.0,
+      "unembedding": 4800.0
+    },
+    "synchrony_index": 0.825444755871287,
+    "condition": "A_baseline",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/A_baseline_seed2",
+    "grokking_delay": 7100,
+    "grokking_step": 7300,
+    "initial_sr": {
+      "W_Q": 32.83510061638298,
+      "W_K": 31.36959507675869,
+      "W_V": 31.72172261359315,
+      "W_O": 33.88909831745997,
+      "W_in": 59.691818526585514,
+      "W_out": 58.92758921055405,
+      "embedding": 30.032236638305516,
+      "unembedding": 29.771508425277073
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 5600.0,
+      "W_O": 5600.0,
+      "W_in": 600.0,
+      "W_out": 1600.0,
+      "embedding": 5600.0,
+      "unembedding": 4800.0
+    },
+    "synchrony_index": 0.8005445179183016,
+    "condition": "A_baseline",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/A_baseline_seed3",
+    "grokking_delay": 3400,
+    "grokking_step": 3600,
+    "initial_sr": {
+      "W_Q": 32.33887073741874,
+      "W_K": 32.973049056687216,
+      "W_V": 33.02436675039226,
+      "W_O": 33.36942678121773,
+      "W_in": 57.36422361176386,
+      "W_out": 60.58954974947814,
+      "embedding": 31.241871642562486,
+      "unembedding": 31.688846569350158
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 3000.0,
+      "W_O": 3200.0,
+      "W_in": 600.0,
+      "W_out": 800.0,
+      "embedding": 3000.0,
+      "unembedding": 2800.0
+    },
+    "synchrony_index": 0.749010409241887,
+    "condition": "A_baseline",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/A_baseline_seed4",
+    "grokking_delay": 6200,
+    "grokking_step": 6400,
+    "initial_sr": {
+      "W_Q": 33.01361971351918,
+      "W_K": 33.803883379041665,
+      "W_V": 34.29961316402819,
+      "W_O": 32.27272054867794,
+      "W_in": 59.09068462318392,
+      "W_out": 57.82380583024683,
+      "embedding": 28.875074715252538,
+      "unembedding": 31.401196709119144
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 4400.0,
+      "W_O": 5200.0,
+      "W_in": 600.0,
+      "W_out": 1800.0,
+      "embedding": 5400.0,
+      "unembedding": 3800.0
+    },
+    "synchrony_index": 0.7786591126529125,
+    "condition": "A_baseline",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/B_hidden_seed0",
+    "grokking_delay": 4000,
+    "grokking_step": 4200,
+    "initial_sr": {
+      "W_Q": 32.44474173343443,
+      "W_K": 33.17973899777811,
+      "W_V": 31.81365920374056,
+      "W_O": 32.384929591881566,
+      "W_in": 57.43084439413953,
+      "W_out": 58.82302730465868,
+      "embedding": 31.96614362129413,
+      "unembedding": 29.009647359298334
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 5800.0,
+      "W_O": null,
+      "W_in": 4200.0,
+      "W_out": 3400.0,
+      "embedding": 3400.0,
+      "unembedding": 3800.0
+    },
+    "synchrony_index": 0.6414269805898185,
+    "condition": "B_hidden",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/B_hidden_seed1",
+    "grokking_delay": 3500,
+    "grokking_step": 3700,
+    "initial_sr": {
+      "W_Q": 34.13390709216201,
+      "W_K": 35.32518653753605,
+      "W_V": 32.52724601984168,
+      "W_O": 31.734927101228436,
+      "W_in": 58.356143112812816,
+      "W_out": 58.51365122658925,
+      "embedding": 30.627441547153666,
+      "unembedding": 32.12675103095369
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 5600.0,
+      "W_O": 19000.0,
+      "W_in": 600.0,
+      "W_out": 3200.0,
+      "embedding": 2600.0,
+      "unembedding": 3200.0
+    },
+    "synchrony_index": 1.3442134080039063,
+    "condition": "B_hidden",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/B_hidden_seed2",
+    "grokking_delay": 4000,
+    "grokking_step": 4200,
+    "initial_sr": {
+      "W_Q": 32.83510061638298,
+      "W_K": 31.36959507675869,
+      "W_V": 31.72172261359315,
+      "W_O": 33.88909831745997,
+      "W_in": 59.691818526585514,
+      "W_out": 58.92758921055405,
+      "embedding": 30.032236638305516,
+      "unembedding": 29.771508425277073
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 5000.0,
+      "W_O": 5600.0,
+      "W_in": 600.0,
+      "W_out": 3600.0,
+      "embedding": 2200.0,
+      "unembedding": 3800.0
+    },
+    "synchrony_index": 0.764791252811745,
+    "condition": "B_hidden",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/B_hidden_seed3",
+    "grokking_delay": 1800,
+    "grokking_step": 2000,
+    "initial_sr": {
+      "W_Q": 32.33887073741874,
+      "W_K": 32.973049056687216,
+      "W_V": 33.02436675039226,
+      "W_O": 33.36942678121773,
+      "W_in": 57.36422361176386,
+      "W_out": 60.58954974947814,
+      "embedding": 31.241871642562486,
+      "unembedding": 31.688846569350158
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 2400.0,
+      "W_O": 3600.0,
+      "W_in": 600.0,
+      "W_out": 1800.0,
+      "embedding": 1800.0,
+      "unembedding": 1800.0
+    },
+    "synchrony_index": 0.7089439024463198,
+    "condition": "B_hidden",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/B_hidden_seed4",
+    "grokking_delay": 3000,
+    "grokking_step": 3200,
+    "initial_sr": {
+      "W_Q": 33.01361971351918,
+      "W_K": 33.803883379041665,
+      "W_V": 34.29961316402819,
+      "W_O": 32.27272054867794,
+      "W_in": 59.09068462318392,
+      "W_out": 57.82380583024683,
+      "embedding": 28.875074715252538,
+      "unembedding": 31.401196709119144
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 3600.0,
+      "W_O": 6800.0,
+      "W_in": 600.0,
+      "W_out": 2800.0,
+      "embedding": 3000.0,
+      "unembedding": 2800.0
+    },
+    "synchrony_index": 0.8284926070883192,
+    "condition": "B_hidden",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/C_hidden_no_WO_seed0",
+    "grokking_delay": 3500,
+    "grokking_step": 3700,
+    "initial_sr": {
+      "W_Q": 32.44474173343443,
+      "W_K": 33.17973899777811,
+      "W_V": 31.81365920374056,
+      "W_O": 32.384929591881566,
+      "W_in": 57.43084439413953,
+      "W_out": 58.82302730465868,
+      "embedding": 31.96614362129413,
+      "unembedding": 29.009647359298334
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 12000.0,
+      "W_O": 3000.0,
+      "W_in": 3200.0,
+      "W_out": 3000.0,
+      "embedding": 1200.0,
+      "unembedding": 3200.0
+    },
+    "synchrony_index": 1.0851335368973756,
+    "condition": "C_hidden_no_WO",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/C_hidden_no_WO_seed1",
+    "grokking_delay": 3300,
+    "grokking_step": 3500,
+    "initial_sr": {
+      "W_Q": 34.13390709216201,
+      "W_K": 35.32518653753605,
+      "W_V": 32.52724601984168,
+      "W_O": 31.734927101228436,
+      "W_in": 58.356143112812816,
+      "W_out": 58.51365122658925,
+      "embedding": 30.627441547153666,
+      "unembedding": 32.12675103095369
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": null,
+      "W_O": 3200.0,
+      "W_in": 600.0,
+      "W_out": 3200.0,
+      "embedding": 1400.0,
+      "unembedding": 3200.0
+    },
+    "synchrony_index": 0.7810249675906655,
+    "condition": "C_hidden_no_WO",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/C_hidden_no_WO_seed2",
+    "grokking_delay": 3500,
+    "grokking_step": 3700,
+    "initial_sr": {
+      "W_Q": 32.83510061638298,
+      "W_K": 31.36959507675869,
+      "W_V": 31.72172261359315,
+      "W_O": 33.88909831745997,
+      "W_in": 59.691818526585514,
+      "W_out": 58.92758921055405,
+      "embedding": 30.032236638305516,
+      "unembedding": 29.771508425277073
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 8600.0,
+      "W_O": 3000.0,
+      "W_in": 400.0,
+      "W_out": 3000.0,
+      "embedding": 1200.0,
+      "unembedding": 3400.0
+    },
+    "synchrony_index": 1.0507140429250958,
+    "condition": "C_hidden_no_WO",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/C_hidden_no_WO_seed3",
+    "grokking_delay": 2000,
+    "grokking_step": 2200,
+    "initial_sr": {
+      "W_Q": 32.33887073741874,
+      "W_K": 32.973049056687216,
+      "W_V": 33.02436675039226,
+      "W_O": 33.36942678121773,
+      "W_in": 57.36422361176386,
+      "W_out": 60.58954974947814,
+      "embedding": 31.241871642562486,
+      "unembedding": 31.688846569350158
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 4800.0,
+      "W_O": 2000.0,
+      "W_in": 600.0,
+      "W_out": 2000.0,
+      "embedding": 1600.0,
+      "unembedding": 2000.0
+    },
+    "synchrony_index": 0.8335523585339225,
+    "condition": "C_hidden_no_WO",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/C_hidden_no_WO_seed4",
+    "grokking_delay": 3200,
+    "grokking_step": 3400,
+    "initial_sr": {
+      "W_Q": 33.01361971351918,
+      "W_K": 33.803883379041665,
+      "W_V": 34.29961316402819,
+      "W_O": 32.27272054867794,
+      "W_in": 59.09068462318392,
+      "W_out": 57.82380583024683,
+      "embedding": 28.875074715252538,
+      "unembedding": 31.401196709119144
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 4000.0,
+      "W_O": 2800.0,
+      "W_in": 600.0,
+      "W_out": 2800.0,
+      "embedding": 3000.0,
+      "unembedding": 2800.0
+    },
+    "synchrony_index": 0.6754820694695721,
+    "condition": "C_hidden_no_WO",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/D_WO_only_seed0",
+    "grokking_delay": 7600,
+    "grokking_step": 7800,
+    "initial_sr": {
+      "W_Q": 32.44474173343443,
+      "W_K": 33.17973899777811,
+      "W_V": 31.81365920374056,
+      "W_O": 32.384929591881566,
+      "W_in": 57.43084439413953,
+      "W_out": 58.82302730465868,
+      "embedding": 31.96614362129413,
+      "unembedding": 29.009647359298334
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 4800.0,
+      "W_O": 8400.0,
+      "W_in": 600.0,
+      "W_out": 1600.0,
+      "embedding": 5400.0,
+      "unembedding": 5400.0
+    },
+    "synchrony_index": 0.8669469636067997,
+    "condition": "D_WO_only",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/D_WO_only_seed1",
+    "grokking_delay": 5900,
+    "grokking_step": 6100,
+    "initial_sr": {
+      "W_Q": 34.13390709216201,
+      "W_K": 35.32518653753605,
+      "W_V": 32.52724601984168,
+      "W_O": 31.734927101228436,
+      "W_in": 58.356143112812816,
+      "W_out": 58.51365122658925,
+      "embedding": 30.627441547153666,
+      "unembedding": 32.12675103095369
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 4400.0,
+      "W_O": 6400.0,
+      "W_in": 600.0,
+      "W_out": 1800.0,
+      "embedding": 4800.0,
+      "unembedding": 3000.0
+    },
+    "synchrony_index": 0.8232260377728494,
+    "condition": "D_WO_only",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/D_WO_only_seed2",
+    "grokking_delay": 6600,
+    "grokking_step": 6800,
+    "initial_sr": {
+      "W_Q": 32.83510061638298,
+      "W_K": 31.36959507675869,
+      "W_V": 31.72172261359315,
+      "W_O": 33.88909831745997,
+      "W_in": 59.691818526585514,
+      "W_out": 58.92758921055405,
+      "embedding": 30.032236638305516,
+      "unembedding": 29.771508425277073
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 4600.0,
+      "W_O": 6800.0,
+      "W_in": 600.0,
+      "W_out": 1600.0,
+      "embedding": 4600.0,
+      "unembedding": 5400.0
+    },
+    "synchrony_index": 0.8225975119502044,
+    "condition": "D_WO_only",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/D_WO_only_seed3",
+    "grokking_delay": 2800,
+    "grokking_step": 3000,
+    "initial_sr": {
+      "W_Q": 32.33887073741874,
+      "W_K": 32.973049056687216,
+      "W_V": 33.02436675039226,
+      "W_O": 33.36942678121773,
+      "W_in": 57.36422361176386,
+      "W_out": 60.58954974947814,
+      "embedding": 31.241871642562486,
+      "unembedding": 31.688846569350158
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 2400.0,
+      "W_O": 3200.0,
+      "W_in": 600.0,
+      "W_out": 800.0,
+      "embedding": 2600.0,
+      "unembedding": 2600.0
+    },
+    "synchrony_index": 0.7361726111304907,
+    "condition": "D_WO_only",
+    "phase": "Phase 11"
+  },
+  {
+    "run_dir": "runs/phase11/D_WO_only_seed4",
+    "grokking_delay": 5700,
+    "grokking_step": 5900,
+    "initial_sr": {
+      "W_Q": 33.01361971351918,
+      "W_K": 33.803883379041665,
+      "W_V": 34.29961316402819,
+      "W_O": 32.27272054867794,
+      "W_in": 59.09068462318392,
+      "W_out": 57.82380583024683,
+      "embedding": 28.875074715252538,
+      "unembedding": 31.401196709119144
+    },
+    "collapse_steps": {
+      "W_Q": 200.0,
+      "W_K": 200.0,
+      "W_V": 3600.0,
+      "W_O": 5400.0,
+      "W_in": 600.0,
+      "W_out": 1400.0,
+      "embedding": 4600.0,
+      "unembedding": 3800.0
+    },
+    "synchrony_index": 0.7968282190615406,
+    "condition": "D_WO_only",
+    "phase": "Phase 11"
+  }
+]

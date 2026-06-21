@@ -27,7 +27,13 @@ class ModelConfig:
     use_layernorm: bool = False
     use_bias: bool = False
     tie_embeddings: bool = False
-    init_std: float = 0.02
+    # init_std = 0.0 triggers the auto-scaled default: 1/sqrt(d_model).
+    # This places each embedding row at L2 norm ≈ 1, which is the AdamW
+    # equilibrium under wd=1.0, allowing fast memorization (~100-300 steps).
+    # Using a fixed small value (e.g. 0.02) starts embeddings at norm ≈ 0.22,
+    # far below equilibrium, causing oscillatory/slow memorization.
+    # Set explicitly to compare different init scales.
+    init_std: float = 0.0   # 0.0 → auto: 1/sqrt(d_model)
     residual_scale: float = 1.0
     activation: str = "relu"  # "relu" or "gelu"
 
@@ -35,7 +41,7 @@ class ModelConfig:
     # "gaussian" -> nn.init.normal_; "orthogonal" -> nn.init.orthogonal_ scaled by std
     init_scheme: str = "gaussian"
 
-    # Per-group init std overrides. None falls back to init_std.
+    # Per-group init std overrides. None falls back to resolved init_std.
     embedding_init_std: Optional[float] = None
     unembedding_init_std: Optional[float] = None
     hidden_init_std: Optional[float] = None
@@ -68,6 +74,8 @@ class DataConfig:
     p: int = 113
     train_frac: float = 0.3
     seed: int = 0
+    # "add" → (a + b) % p,  "subtract" → (a - b) % p
+    operation: str = "add"
 
 
 # ---------------------------------------------------------------------------
@@ -104,6 +112,10 @@ class RegConfig:
     spectral_targets: list = field(default_factory=list)
     spectral_power_iters: int = 1
     spectral_squared: bool = False
+    # Independent W_O spectral penalty (for dose-response experiment).
+    # When > 0, an additional spectral penalty is applied to W_O only at this λ,
+    # independently of spectral_lambda and spectral_targets.
+    spectral_lambda_WO: float = 0.0
 
     # Nuclear norm penalty (6.3)
     nuclear_lambda: float = 0.0
@@ -131,7 +143,10 @@ class TrainConfig:
     weight_decay: float = 1.0
     betas: tuple = (0.9, 0.98)
     momentum: float = 0.9  # for sgd / muon
-    num_steps: int = 100_000
+    # 40,000 steps matches Nanda et al. 2023 exactly. Grokking typically
+    # occurs at 3k-15k steps (with auto init), so you can safely interrupt
+    # early once test_acc crosses the threshold.
+    num_steps: int = 40_000
 
     full_batch: bool = True
     batch_size: int = 512
@@ -139,7 +154,10 @@ class TrainConfig:
     eval_every: int = 100
     log_every: int = 100
     checkpoint_every: int = 5000
-    diag_every: int = 500  # heavier spectral/Fourier diagnostics cadence
+    # diag_every controls SVD + Fourier analysis cadence.  These are CPU-only
+    # operations (SVD is not on MPS) and noticeably slow on long runs; keep this
+    # at least 10× larger than log_every for typical use.
+    diag_every: int = 1000  # heavier spectral/Fourier diagnostics cadence
 
     seed: int = 0
     device: str = "auto"  # auto|cpu|cuda|mps

@@ -39,10 +39,16 @@ class ModAddData:
         return self.test_inputs.shape[0]
 
 
-def make_modular_addition_data(p: int = 113, train_frac: float = 0.3, seed: int = 0) -> ModAddData:
+def make_modular_addition_data(
+    p: int = 113,
+    train_frac: float = 0.3,
+    seed: int = 0,
+    operation: str = "add",
+) -> ModAddData:
     """Build the full p*p table of (a, b) pairs and split once into train/test.
 
     The split is deterministic given ``seed``.
+    ``operation`` controls the group law: "add" → (a+b)%p, "subtract" → (a-b)%p.
     """
     equals_token = p
 
@@ -51,7 +57,10 @@ def make_modular_addition_data(p: int = 113, train_frac: float = 0.3, seed: int 
     eq = torch.full_like(a, equals_token)
 
     inputs = torch.stack([a, b, eq], dim=1)   # (p*p, 3)
-    targets = (a + b) % p                      # (p*p,)
+    if operation == "subtract":
+        targets = (a - b) % p
+    else:
+        targets = (a + b) % p                  # default
 
     n = inputs.shape[0]
     g = torch.Generator().manual_seed(seed)

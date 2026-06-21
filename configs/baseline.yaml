@@ -1,5 +1,14 @@
 # Phase 1: baseline grokking reproduction.
 # One-layer ~226k-param transformer, AdamW, high weight decay, full batch.
+#
+# Key calibration note from the literature (mohinpatell/watch-a-model-grok):
+#   init_std = 1/sqrt(d_model) ≈ 0.088 places embedding rows at L2 norm ≈ 1,
+#   which is the AdamW equilibrium under wd=1.0.  From there memorization
+#   happens in ~100-300 steps and grokking follows in 3k-15k steps.
+#   Using init_std=0.02 (GPT-2 style) starts rows at norm≈0.22, causing slow
+#   oscillatory memorization; the model may not fully memorize in 100k steps.
+#
+# init_std: 0.0 below triggers the auto-scaled default 1/sqrt(d_model) ≈ 0.088.
 model:
   p: 113
   d_model: 128
@@ -11,7 +20,7 @@ model:
   use_layernorm: false
   use_bias: false
   tie_embeddings: false
-  init_std: 0.02
+  init_std: 0.0          # 0.0 = auto (1/sqrt(d_model) ≈ 0.088)
   activation: relu
   init_scheme: gaussian
 
@@ -24,11 +33,13 @@ train:
   lr: 1.0e-3
   weight_decay: 1.0
   betas: [0.9, 0.98]
-  num_steps: 100000
+  # 40k matches Nanda et al. 2023 exactly. Grokking is typically visible well
+  # before step 20k; stop early once test_acc crosses 0.99.
+  num_steps: 40000
   full_batch: true
   eval_every: 100
   log_every: 100
-  diag_every: 500
+  diag_every: 1000
   checkpoint_every: 5000
   seed: 0
   device: auto

@@ -1,12 +1,13 @@
 # Tiny, fast config for sanity checks (smaller prime, few steps).
-# Not expected to fully grok; just verifies the pipeline runs end to end.
+# Expected to memorize within the first ~50 steps (auto-scaled init) and
+# potentially grok before step 400 given the small p=23.
 model:
   p: 23
   d_model: 64
   n_heads: 4
   d_head: 16
   d_mlp: 256
-  init_std: 0.02
+  init_std: 0.0   # auto: 1/sqrt(64) = 0.125
   activation: relu
 
 data:
@@ -21,6 +22,6 @@ train:
   full_batch: true
   eval_every: 50
   log_every: 50
-  diag_every: 100
-  checkpoint_every: 200
+  diag_every: 200
+  checkpoint_every: 0
   run_dir: runs/smoke

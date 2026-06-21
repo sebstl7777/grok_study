@@ -1,0 +1,41 @@
+[
+  {
+    "param_count": 226048,
+    "memorization_step": 200,
+    "grokking_step": 3600,
+    "grokking_delay": 3400,
+    "final_train_acc": 1.0,
+    "final_test_acc": 1.0,
+    "n_train": 3831,
+    "n_test": 8938,
+    "wall_time_s": 1277.92,
+    "_run_dir": "runs/phase12/dose_wo_lam0_seed0",
+    "_label": "dose_wo_lam0_seed0"
+  },
+  {
+    "param_count": 226048,
+    "memorization_step": 200,
+    "grokking_step": 3500,
+    "grokking_delay": 3300,
+    "final_train_acc": 1.0,
+    "final_test_acc": 1.0,
+    "n_train": 3831,
+    "n_test": 8938,
+    "wall_time_s": 1028.31,
+    "_run_dir": "runs/phase12/dose_wo_lam0_seed1",
+    "_label": "dose_wo_lam0_seed1"
+  },
+  {
+    "param_count": 226048,
+    "memorization_step": 200,
+    "grokking_step": 3800,
+    "grokking_delay": 3600,
+    "final_train_acc": 1.0,
+    "final_test_acc": 1.0,
+    "n_train": 3831,
+    "n_test": 8938,
+    "wall_time_s": 1862.78,
+    "_run_dir": "runs/phase12/dose_wo_lam0_seed2",
+    "_label": "dose_wo_lam0_seed2"
+  }
+]

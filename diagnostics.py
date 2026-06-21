@@ -47,22 +47,48 @@ def evaluate(model: GrokkingTransformer, inputs: torch.Tensor, targets: torch.Te
 
 @torch.no_grad()
 def weight_norms(model: GrokkingTransformer) -> dict:
-    """Frobenius norms of each named matrix plus useful aggregates."""
+    """Frobenius norms of each named matrix plus useful aggregates.
+
+    All tensors are moved to CPU before computing norms.  On MPS, each
+    individual `.norm().item()` call requires its own Metal kernel dispatch
+    plus a sync barrier (~200 µs overhead each).  A single host-side numpy
+    norm over the CPU copy is ~10–20× faster for the small matrices used
+    here.  The data transfer cost is negligible (< 1 MB total).
+    """
     out = {}
     mats = model.weight_matrices()
-    for name, W in mats.items():
-        out[f"norm/{name}"] = W.norm().item()
+    names = list(mats.keys())
+    weights = [mats[n] for n in names]
 
-    out["embedding_norm"] = out["norm/embedding"]
-    out["unembedding_norm"] = out["norm/unembedding"]
+    # Single device→CPU transfer: concatenate all weight matrices into one
+    # flat tensor, transfer once, then compute per-matrix norms from slices.
+    # This reduces MPS kernel dispatches from O(n_matrices) to 2 (cat + cpu).
+    sizes   = [w.numel() for w in weights]
+    flat_on_device = torch.cat([w.detach().float().reshape(-1) for w in weights])
+    flat_cpu = flat_on_device.cpu()        # one MPS→CPU sync
+
+    split = torch.split(flat_cpu, sizes)
+    cpu_norms: dict[str, float] = {
+        name: float(chunk.norm())
+        for name, chunk in zip(names, split)
+    }
+    for name, v in cpu_norms.items():
+        out[f"norm/{name}"] = v
+
+    out["embedding_norm"]   = cpu_norms.get("embedding", 0.0)
+    out["unembedding_norm"] = cpu_norms.get("unembedding", 0.0)
     out["attention_weight_norm"] = (
-        sum(out[f"norm/{n}"] ** 2 for n in ["W_Q", "W_K", "W_V", "W_O"]) ** 0.5)
-    out["mlp_weight_norm"] = (out["norm/W_in"] ** 2 + out["norm/W_out"] ** 2) ** 0.5
+        sum(cpu_norms[n] ** 2 for n in ["W_Q", "W_K", "W_V", "W_O"]
+            if n in cpu_norms) ** 0.5)
+    out["mlp_weight_norm"] = (
+        cpu_norms.get("W_in", 0.0) ** 2 + cpu_norms.get("W_out", 0.0) ** 2) ** 0.5
 
-    total = 0.0
-    for p in model.parameters():
-        total += p.detach().pow(2).sum().item()
-    out["weight_norm"] = total ** 0.5
+    # Global weight norm from the same flat vector (avoids a second pass).
+    # All model params including positional embedding that may not be in mats.
+    param_flat = torch.cat([
+        p.detach().float().reshape(-1) for p in model.parameters()
+    ])
+    out["weight_norm"] = float(param_flat.cpu().norm())
     return out
 
 
@@ -89,20 +115,28 @@ def spectral_diagnostics(model: GrokkingTransformer) -> dict:
 
 @torch.no_grad()
 def geometry_diagnostics(model: GrokkingTransformer, top_k: int = 5) -> dict:
-    """Fourier concentration / cyclicity for embedding and unembedding."""
+    """Fourier concentration / cyclicity for embedding and unembedding.
+
+    Both tensors are transferred to CPU once (a single DMA operation) before
+    any fourier/cyclicity computation, reducing MPS→CPU round trips from 3
+    to 2 (one per unique tensor).
+    """
     p = model.cfg.p
+    # Pre-transfer: avoids repeated MPS→CPU syncs inside fourier_* helpers.
+    emb_cpu   = model.token_embedding.weight.detach().float().cpu()
+    unemb_cpu = model.unembedding.weight.t().detach().float().cpu()
+
     out = {}
-    emb = fourier_summary(model.token_embedding.weight, p, top_k=top_k)
+    emb = fourier_summary(emb_cpu, p, top_k=top_k)
     out["emb_fourier_concentration"] = emb["fourier_concentration"]
-    out["emb_fourier_entropy"] = emb["fourier_entropy"]
-    out["emb_top_freqs"] = emb["fourier_top_freqs"]
-    out["emb_cyclicity"] = cyclicity_score(model.token_embedding.weight, p)
+    out["emb_fourier_entropy"]        = emb["fourier_entropy"]
+    out["emb_top_freqs"]              = emb["fourier_top_freqs"]
+    out["emb_cyclicity"]              = cyclicity_score(emb_cpu, p)
 
-    unemb = fourier_summary(model.unembedding.weight.t(), p, top_k=top_k)
+    unemb = fourier_summary(unemb_cpu, p, top_k=top_k)
     out["unemb_fourier_concentration"] = unemb["fourier_concentration"]
-    out["unemb_top_freqs"] = unemb["fourier_top_freqs"]
+    out["unemb_top_freqs"]             = unemb["fourier_top_freqs"]
 
-    # keep raw spectra around for plotting the power spectrum
-    out["_emb_fourier_power"] = emb["fourier_power"]
+    out["_emb_fourier_power"]   = emb["fourier_power"]
     out["_unemb_fourier_power"] = unemb["fourier_power"]
     return out

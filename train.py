@@ -59,13 +59,15 @@ class MetricLogger:
 
 
 def resolve_device(name: str) -> torch.device:
-    # NOTE: "auto" deliberately skips MPS because several ops we rely on
-    # (e.g. linalg.svd for spectral/nuclear diagnostics) are unimplemented on
-    # MPS. Pass device=mps explicitly (with PYTORCH_ENABLE_MPS_FALLBACK=1) to
-    # opt in anyway.
+    # MPS is safe for the training forward/backward.  The only MPS-missing op
+    # is linalg.svd, used in spectral_diagnostics — but that function already
+    # moves the matrices to CPU before calling svdvals, so MPS is fine for
+    # training even on Apple Silicon.
     if name == "auto":
         if torch.cuda.is_available():
             return torch.device("cuda")
+        if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
+            return torch.device("mps")
         return torch.device("cpu")
     return torch.device(name)
 
@@ -89,7 +91,8 @@ def train(cfg: Config, progress: bool = True) -> dict:
     device = resolve_device(cfg.train.device)
 
     data = make_modular_addition_data(cfg.model.p, cfg.data.train_frac,
-                                       cfg.data.seed).to(device)
+                                       cfg.data.seed,
+                                       operation=cfg.data.operation).to(device)
     model = GrokkingTransformer(cfg.model).to(device)
 
     if cfg.train.init_from:
